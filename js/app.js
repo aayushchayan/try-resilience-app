@@ -31,7 +31,7 @@
     return '<a class="card link" href="' + (href || '#/skills/' + s.id) + '"><div class="skill-tile"><div class="skill-icon">' + icon(s.id, 24) + '</div><div><h3>' + esc(s.name) + '</h3><p>' + esc(s.tag) + '</p></div></div></a>';
   }
   function privacyNote(text) {
-    return '<div class="privacy-note">' + icon('lock', 18) + '<div>' + (text || 'Private to you. This is saved only on this device. Program staff can’t see it.') + '</div></div>';
+    return '<div class="privacy-note">' + icon('lock', 18) + '<div>' + (text || 'Private to you. This is saved only on this device. T.R.Y. staff can’t see it.') + '</div></div>';
   }
   function backLink(href, label) {
     return '<a class="btn ghost small" href="' + href + '" style="margin-left:-10px;margin-bottom:8px">' + icon('back', 16) + ' ' + esc(label || 'Back') + '</a>';
@@ -92,7 +92,7 @@
     var news = TRY.content.published('announcement').slice(0, 1);
     var hour = new Date().getHours();
     var hello = hour < 5 ? 'Hey, night owl' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-    var name = prof.nickname ? ', ' + esc(prof.nickname) : '';
+    var name = prof.nickname ? ', ' + esc(prof.nickname) : ', Champion of Change';
 
     var bands = [
       ['high', 'High Zone', 'Wired, edgy, racing'],
@@ -137,6 +137,8 @@
       '<div><div class="section-head"><h2>News</h2><a href="#/community/news">All news</a></div>' +
       (news.length ? news.map(R.announcement).join('') : '<div class="empty">No announcements yet.</div>') + '</div>' +
       '</div>' +
+      '<section class="champion-band section"><div><h2>Be a Champion of Change</h2><p>T.R.Y. calls young people Champions of Change. Lead, create, and help others build resilience with LIFT Youth Health Ambassadors and other T.R.Y. programs.</p></div>' +
+      '<div class="row"><a class="btn" href="#/community/involved">Ways to get involved</a></div></section>' +
       '<div class="motto-row">' +
       '<div><b>Awareness</b><span>Notice what’s happening inside your body.</span></div>' +
       '<div><b>Regulation</b><span>Use skills to find your balance again.</span></div>' +
@@ -462,11 +464,11 @@
   };
 
   /* ---------- Community ---------- */
-  var COMM_TABS = [['theme', 'This month', 'sparkle'], ['create', 'Create', 'art'], ['events', 'Events', 'calendar'], ['news', 'News', 'megaphone'], ['library', 'Library', 'book']];
+  var COMM_TABS = [['theme', 'This month', 'sparkle'], ['create', 'Create', 'art'], ['events', 'Events', 'calendar'], ['news', 'News', 'megaphone'], ['library', 'Library', 'book'], ['involved', 'Get involved', 'community']];
   function viewCommunity(tab, sub) {
     tab = tab || 'theme';
     var h = '<div class="eyebrow">Community</div><h1>Learn and grow together</h1>' +
-      '<p class="prose" style="max-width:62ch">Monthly themes, creative challenges, workshops, and resources from the program team.</p>' +
+      '<p class="prose" style="max-width:62ch">Monthly themes, creative challenges, workshops, and resources from the T.R.Y. team.</p>' +
       '<div class="tabs" role="tablist">' + COMM_TABS.map(function (t) {
         return '<a class="tab" role="tab" href="#/community/' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + icon(t[2], 16) + t[1] + '</a>';
       }).join('') + '</div>';
@@ -491,6 +493,8 @@
     } else if (tab === 'news') {
       var news = TRY.content.published('announcement');
       h += news.length ? '<div class="stack" style="max-width:720px">' + news.map(R.announcement).join('') + '</div>' : '<div class="empty">No announcements yet.</div>';
+    } else if (tab === 'involved') {
+      h += '<p class="prose" style="max-width:62ch">' + esc(TRY.ORG.name) + ' (' + esc(TRY.ORG.short) + ') runs programs where young people and families lead change in their communities. These links open T.R.Y.\u2019s website.</p>' + involvedCards();
     } else if (tab === 'library') {
       var res = TRY.content.published('resource');
       h += TRY.CATEGORIES.resource.map(function (c) {
@@ -527,7 +531,7 @@
     tab = tab || 'history';
     var prof = TRY.private.profile();
     var h = '<div class="eyebrow">My space</div><h1>' + (prof.nickname ? esc(prof.nickname) + '’s space' : 'Your space') + '</h1>' +
-      privacyNote('Everything here is private and saved only on this device. Program staff and admins cannot see it.') +
+      privacyNote('Everything here is private and saved only on this device. T.R.Y. staff and admins cannot see it.') +
       '<div class="tabs" role="tablist" style="margin-top:18px">' + ME_TABS.map(function (t) {
         return '<a class="tab" role="tab" href="#/me/' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + icon(t[2], 16) + t[1] + '</a>';
       }).join('') + '</div><div id="me-body"></div>';
@@ -599,7 +603,7 @@
     function dataHTML() {
       return '<div class="card"><h3>Where your information lives</h3>' +
         '<ul class="prose"><li>Your check-ins, reflections, resource kit, and practice history are saved <strong>only in this browser on this device</strong>.</li>' +
-        '<li>Nothing you write is sent to the program team, your school, or anyone else.</li>' +
+        '<li>Nothing you write is sent to T.R.Y., your school, or anyone else.</li>' +
         '<li>If you clear your browser data or switch devices, it won’t come with you, so download a copy if you want to keep it.</li>' +
         '<li>On a shared computer, delete your data when you’re done.</li></ul>' +
         '<div class="row"><button class="btn secondary" id="d-export">' + icon('download', 16) + ' Download my data</button><button class="btn danger" id="d-wipe">' + icon('trash', 16) + ' Delete everything</button></div></div>';
@@ -657,13 +661,32 @@
       '<p class="tiny muted section">This app is a wellness and education tool. It is not therapy, medical care, or an emergency service, and nobody monitors what you write here.</p></div>';
   }
 
+  function involvedCards() {
+    return '<div class="grid grid-2">' + TRY.ORG.involved.map(function (p) {
+      return '<a class="card link" href="' + esc(p.url) + '" target="_blank" rel="noopener"><div class="involve"><div class="skill-icon">' + icon(p.icon, 22) + '</div><div>' +
+        '<div class="who">' + esc(p.who) + '</div><h3>' + esc(p.name) + '</h3><p class="small muted" style="margin:0 0 6px">' + esc(p.text) + '</p>' +
+        '<span class="small" style="color:var(--brand);font-weight:700">Visit on T.R.Y.’s site</span></div></div></a>';
+    }).join('') + '</div>';
+  }
+
   function viewAbout() {
-    return '<div style="max-width:720px"><div class="eyebrow">About</div><h1>About this app</h1>' +
-      '<p class="prose">This platform helps young people understand their nervous systems, recognize what they’re feeling, and build practical skills for everyday challenges. Its foundation is <strong>Awareness, Regulation, Resilience</strong>.</p>' +
-      '<p class="prose">It was developed in connection with <strong>Together for Resilient Youth (TRY)</strong> and is designed to be used by young people in any community, school, or organization.</p>' +
-      '<div class="card flat"><h3>Where the skills come from</h3><p class="small">The skills are adapted from the <strong>Community Resiliency Model (CRM)®</strong>, developed by the Trauma Resource Institute. CRM teaches simple, body-based skills that help people bring their nervous systems back into balance. <a href="https://www.traumaresourceinstitute.com" target="_blank" rel="noopener">Learn more about CRM</a>.</p></div>' +
-      '<div class="card flat section"><h3>Your privacy</h3><p class="small">No account is needed. Your check-ins and notes are saved only on your device, and the people who run this program can’t see them. You can download or delete your data anytime in <a href="#/me/data">My space</a>.</p></div>' +
-      '<div class="card flat section"><h3>Not an emergency service</h3><p class="small">This app is for learning and wellness. It isn’t therapy or medical care. If you need help now, visit <a href="#/support">Get support</a>.</p></div>' +
+    var O = TRY.ORG;
+    return '<div style="max-width:860px"><div class="eyebrow">About ' + esc(O.short) + '</div><h1>' + esc(O.name) + '</h1>' +
+      '<p class="lede">' + esc(O.reach) + ' T.R.Y. calls the young people it works with <strong>' + esc(O.youthName) + '</strong>.</p>' +
+      '<section class="section"><h2>Our mission</h2><p class="mission">' + esc(O.mission) + '</p></section>' +
+      '<section class="section"><h2>Our vision</h2><p class="prose" style="font-size:1.1rem;max-width:62ch">' + esc(O.vision) + '</p></section>' +
+      '<section class="section"><h2>Our values</h2><div class="values">' + O.values.map(function (v) {
+        return '<div><b>' + esc(v[0]) + '</b><span>' + esc(v[1]) + '</span></div>';
+      }).join('') + '</div></section>' +
+      '<section class="section"><h2>About this app</h2>' +
+      '<p class="prose">This app is part of T.R.Y.’s work to build resilience. It helps young people understand their nervous systems, recognize what they’re feeling, and practice skills for everyday challenges: <strong>Awareness. Regulation. Resilience.</strong> It’s open to young people in any community, school, or organization.</p>' +
+      '<div class="grid grid-2"><div class="card flat"><h3>Where the skills come from</h3><p class="small">The skills are adapted from the <strong>Community Resiliency Model (CRM)®</strong>, developed by the Trauma Resource Institute. <a href="https://www.traumaresourceinstitute.com" target="_blank" rel="noopener">Learn more about CRM</a>.</p></div>' +
+      '<div class="card flat"><h3>Your privacy</h3><p class="small">No account is needed. Your check-ins and notes stay on your device, and T.R.Y. staff can’t see them. You can download or delete them anytime in <a href="#/me/data">My space</a>.</p></div>' +
+      '<div class="card flat"><h3>Not an emergency service</h3><p class="small">This app is for learning and wellness. It isn’t therapy or medical care. If you need help now, visit <a href="#/support">Get support</a>.</p></div>' +
+      '<div class="card flat"><h3>Contact T.R.Y.</h3><p class="small">Email <a href="mailto:' + esc(O.email) + '">' + esc(O.email) + '</a> or visit <a href="' + esc(O.site) + '" target="_blank" rel="noopener">try4resilience.org</a>.</p></div></div></section>' +
+      '<section class="section"><h2>T.R.Y. programs</h2><div class="values">' + O.programs.map(function (p) {
+        return '<div><b><a href="' + esc(p[2]) + '" target="_blank" rel="noopener">' + esc(p[0]) + '</a></b><span>' + esc(p[1]) + '</span></div>';
+      }).join('') + '</div></section>' +
       '<p class="small muted section">Program leader? <a href="admin.html">Open the admin dashboard</a>.</p></div>';
   }
 
@@ -700,11 +723,12 @@
       if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     var titles = { home: 'Home', learn: 'Learn', checkin: 'Check-in', skills: 'Skills', community: 'Community', me: 'My space', support: 'Get support', about: 'About' };
-    document.title = (titles[section] ? titles[section] + ' | ' : '') + 'Resilient Youth';
+    document.title = (titles[section] ? titles[section] + ' | ' : '') + 'T.R.Y.';
   }
 
   function init() {
     main = document.getElementById('main');
+    var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
     window.addEventListener('hashchange', function () { route(); window.scrollTo(0, 0); main.focus({ preventScroll: true }); });
     TRY.content.onChange(function () {
       if (!document.querySelector('.modal-backdrop') && !/checkin|practice/.test(location.hash)) route();

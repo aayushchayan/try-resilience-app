@@ -1,4 +1,6 @@
-# Resilient Youth: Youth Resilience & Wellness App
+# T.R.Y. Youth Resilience & Wellness App
+
+Built for **Together for Resilient Youth (T.R.Y.)**, Durham, North Carolina: [try4resilience.org](https://try4resilience.org)
 
 **Awareness. Regulation. Resilience.**
 
@@ -87,6 +89,9 @@ supabase/schema.sql production database with row-level security
 Everything is plain HTML, CSS, and JavaScript with no frameworks, so it's easy to read and change. The URLs look like `index.html#/skills/grounding`, which means it works on any static host.
 
 ### Common changes
+- **T.R.Y. details** (mission, vision, values, programs, contact email, links): all in `TRY.ORG` at the top of `js/content.js`.
+- **Logo:** the header shows a text badge. To use the official T.R.Y. logo, add the file (e.g. `img/try-logo.png`) and swap the `<span class="brand-mark">` in `index.html` and `js/admin.js` for an `<img>`.
+- **Brand colors:** the `--tide` (indigo) and `--rz` (green) variables in `css/styles.css`.
 - **Colors and fonts:** edit the variables at the top of `css/styles.css`.
 - **Skill wording or steps:** `TRY.SKILLS` in `js/content.js`. Have a CRM-certified teacher review any changes.
 - **A new content field** (e.g. "age range" on activities): add it to `TRY.SCHEMAS` in `js/content.js`. The admin form updates automatically, and you can then display it in `js/render.js`.
@@ -118,7 +123,8 @@ The schema hasn't yet been run against a live Supabase project, so test it in a 
 This is a wellness platform for minors, so please do these before public use:
 
 - [ ] **CRM review and permission.** CRM® is a registered model of the Trauma Resource Institute. Have a CRM-certified teacher review all skill content, and confirm with TRI how the CRM name and materials may be used.
-- [ ] **Program sign-off.** Have TRY leadership (Dr. Wanda Boone) review the content, tone, and branding.
+- [ ] **Program sign-off.** Have T.R.Y. leadership (Dr. Wanda Boone) approve the use of the T.R.Y. name, the mission and values text, the program descriptions, and the contact email shown in the app.
+- [ ] **Official logo and colors.** Get the T.R.Y. logo file and brand colors from T.R.Y. and swap them in.
 - [ ] **Safety protocol.** Confirm the crisis resources are right for your region, and decide how staff respond if a young person discloses something at an event.
 - [ ] **Age and consent.** If users may be under 13, review COPPA (US). The app collects no personal data by design. Keep it that way, or get legal advice before adding accounts or analytics.
 - [ ] **Accessibility check.** Test with a screen reader and keyboard only, and check color contrast.

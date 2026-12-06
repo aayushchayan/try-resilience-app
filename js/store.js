@@ -41,10 +41,10 @@ window.TRY = window.TRY || {};
   /* 1. Shared program content                                           */
   /* ------------------------------------------------------------------ */
   function ensureSeeded() {
-    if (!read('content.seeded', false)) {
+    if (!read('content.seeded.v2', false)) {
       write('content.items', TRY.buildSeed());
       write('content.audit', []);
-      write('content.seeded', true);
+      write('content.seeded.v2', true);
     }
   }
   function allItems() { ensureSeeded(); return read('content.items', []); }
@@ -159,7 +159,7 @@ window.TRY = window.TRY || {};
     },
     auditLog: function () { ensureSeeded(); return read('content.audit', []); },
     resetToStarter: function (actor) {
-      remove('content.seeded');
+      remove('content.seeded.v2');
       ensureSeeded();
       audit(actor, 'reset all content to starter content', null);
     },

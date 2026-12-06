@@ -70,7 +70,7 @@
   /* ---------- Sign in ---------- */
   function loginView() {
     document.body.innerHTML = '<div class="login-wrap"><div class="card login-card">' +
-      '<div class="row" style="margin-bottom:14px"><span class="brand-mark">' + icon('shield', 20) + '</span><div><b>Program leader sign-in</b><div class="tiny muted">Resilient Youth admin</div></div></div>' +
+      '<div class="row" style="margin-bottom:14px"><span class="brand-mark">TRY</span><div><b>T.R.Y. program leader sign-in</b><div class="tiny muted">Together for Resilient Youth (T.R.Y.)</div></div></div>' +
       '<form id="login"><div class="field"><label for="l-name">Your name</label><input type="text" id="l-name" required maxlength="40" autocomplete="name"></div>' +
       '<p class="label">Role</p><div class="role-pick">' +
       '<label class="role-opt"><input type="radio" name="role" value="editor" checked><div><b>Content editor</b><span>Write and edit drafts, then submit them for review.</span></div></label>' +
@@ -93,7 +93,7 @@
   function shell() {
     document.body.className = 'admin-body';
     document.body.innerHTML = '<div class="admin-shell"><aside class="admin-side" aria-label="Admin navigation">' +
-      '<div class="side-brand"><a class="brand" href="#/dashboard"><span class="brand-mark">' + icon('shield', 18) + '</span><span class="brand-text">Admin<small>Resilient Youth</small></span></a></div>' +
+      '<div class="side-brand"><a class="brand" href="#/dashboard"><span class="brand-mark">TRY</span><span class="brand-text">T.R.Y. Admin<small>Together for Resilient Youth</small></span></a></div>' +
       '<a class="side-link" href="#/dashboard" data-nav="dashboard">' + icon('home', 18) + 'Dashboard</a>' +
       '<a class="side-link" href="#/review" data-nav="review">' + icon('eye', 18) + 'Review queue<span class="count" id="rq-count" hidden></span></a>' +
       '<div class="side-label">Content</div>' +
@@ -420,7 +420,7 @@
     else if (after) after.apply(null, args);
     $all('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === nav); });
     updateCount();
-    document.title = 'Admin | Resilient Youth';
+    document.title = 'Admin | T.R.Y.';
   }
 
   function init() {

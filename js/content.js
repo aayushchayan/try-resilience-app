@@ -14,6 +14,50 @@ window.TRY = window.TRY || {};
 (function (TRY) {
   'use strict';
 
+  /* ---------- The organization ----------
+     Everything about T.R.Y. lives here, so names, links and wording can be
+     updated in one place. Source: try4resilience.org and T.R.Y. leadership.
+     Have T.R.Y. confirm this text before launch. */
+  TRY.ORG = {
+    name: 'Together for Resilient Youth',
+    short: 'T.R.Y.',
+    since: 2006,
+    base: 'Durham, North Carolina',
+    reach: 'Based in Durham, North Carolina, with a North Carolina, national, and international reach.',
+    site: 'https://try4resilience.org',
+    email: 'wanda.durhamtry@gmail.com',
+    youthName: 'Champions of Change',
+    mission: 'T.R.Y. uses a public-health and socio-ecological approach to address the adverse experiences and inequitable conditions that drive substance use, violence, and mental-health challenges. We strengthen protective factors, build resilience, and reduce community risk through community engagement, advocacy, mobilization, and collective impact.',
+    vision: 'A community where every child, youth, and family can thrive because the conditions that create harm have been replaced with safety, connection, opportunity, and collective wellbeing.',
+    values: [
+      ['Dignity', 'We honor the inherent worth of every person and create spaces where lived experience is respected, not judged.'],
+      ['Spaces', 'We examine the environments that show risk in communities and work to ensure access to health, safety, and opportunity.'],
+      ['Community Power', 'We believe solutions are strongest when they are created, led, and sustained by the people most impacted.'],
+      ['Healing and Resilience', 'We strengthen protective factors, supportive relationships, and community networks that help families thrive across generations.'],
+      ['Accountability', 'We commit to transparent reporting, evidence-informed practice, and continuous improvement grounded in real outcomes.'],
+      ['Collective Impact', 'We mobilize partners across sectors to address the social, economic, and environmental conditions that shape health.']
+    ],
+    // Programs young people and families can join (links go to T.R.Y.'s site)
+    involved: [
+      { name: 'LIFT Youth Health Ambassadors', who: 'For youth', url: 'https://try4resilience.org/lift', icon: 'megaphone',
+        text: 'Train as a health ambassador and a trusted messenger for other young people. Each month you get a prevention tip and respond your way, through writing, art, video, or song, then share it at a short online rally.' },
+      { name: 'Resilient Together', who: 'For families', url: 'https://try4resilience.org/resilient-together', icon: 'community',
+        text: 'Connect with other families and with youth and community members to share your experience.' },
+      { name: 'Become a Champion of Change', who: 'For everyone', url: 'https://try4resilience.org/try-coalition', icon: 'sparkle',
+        text: 'Join the T.R.Y. Coalition, a community working together on prevention, health, and safety.' },
+      { name: 'T.R.Y. Knowledge Center', who: 'For learning', url: 'https://try4resilience.org/knowledge-center-try', icon: 'book',
+        text: 'Articles and resources on community mental health, prevention, and resilience.' }
+    ],
+    programs: [
+      ['LIFT', 'Youth and adult health ambassadors spreading prevention messages peer to peer.', 'https://try4resilience.org/lift'],
+      ['Resilient Together', 'Connecting families and sharing lived experience.', 'https://try4resilience.org/resilient-together'],
+      ['Coping Together', 'A family support model for parents, originally developed in Kenya and brought to North Carolina.', 'https://try4resilience.org/try-programs'],
+      ['Durham Joins Together', 'A collective-impact effort with local government on the opioid crisis.', 'https://try4resilience.org/try-programs'],
+      ['Good Neighbor Business Network', 'Businesses working for healthy, resilient youth.', 'https://try4resilience.org/business'],
+      ['Prevention initiatives', 'Alcohol, tobacco, opioid overdose, and violence prevention.', 'https://try4resilience.org/try-programs']
+    ]
+  };
+
   TRY.ZONES = {
     high: {
       id: 'high', name: 'High Zone', label: 'Stuck on high',
@@ -156,7 +200,7 @@ window.TRY = window.TRY || {};
       { id: 'poetry', name: 'Poetry' }, { id: 'writing', name: 'Writing' }
     ],
     resource: [
-      { id: 'crm', name: 'CRM basics' }, { id: 'body', name: 'Your nervous system' },
+      { id: 'try', name: 'About T.R.Y.' }, { id: 'crm', name: 'CRM basics' }, { id: 'body', name: 'Your nervous system' },
       { id: 'everyday', name: 'Everyday life' }, { id: 'support', name: 'Getting support' },
       { id: 'adults', name: 'For families & mentors' }
     ]
@@ -272,8 +316,8 @@ window.TRY = window.TRY || {};
       },
       // Announcements
       {
-        type: 'announcement', status: 'published', title: 'Welcome to the community!', date: TRY.ymd(now), pinned: true,
-        body: 'This is a space to learn how your nervous system works and practice skills that help you handle stress, together.\n\nYour check-ins and reflections stay **private on your device**. Nobody running this program can see them.'
+        type: 'announcement', status: 'published', title: 'Welcome, Champions of Change!', date: TRY.ymd(now), pinned: true,
+        body: 'Together for Resilient Youth (T.R.Y.) built this space so you can learn how your nervous system works and practice skills that help you handle stress, together.\n\nYour check-ins and reflections stay **private on your device**. Nobody at T.R.Y. can see them.'
       },
       {
         type: 'announcement', status: 'published', title: 'This month’s theme: Rest & Reset', date: TRY.ymd(new Date(now.getFullYear(), now.getMonth(), 1)),
@@ -348,6 +392,24 @@ window.TRY = window.TRY || {};
         body: 'Details coming soon.'
       },
       // Resources
+      {
+        type: 'resource', status: 'published', category: 'try', title: 'Who is T.R.Y.?', readTime: '2 min',
+        url: 'https://try4resilience.org/about',
+        summary: 'Together for Resilient Youth: who we are and what we work toward.',
+        body: '**Together for Resilient Youth (T.R.Y.)** is based in Durham, North Carolina, with a North Carolina, national, and international reach.\n\nT.R.Y. uses a public-health approach to address the experiences and conditions that drive substance use, violence, and mental-health challenges, by strengthening protective factors, building resilience, and bringing communities together.\n\n### Our values\n- **Dignity:** lived experience is respected, not judged.\n- **Community Power:** solutions are strongest when they\u2019re led by the people most impacted.\n- **Healing and Resilience:** supportive relationships help families thrive across generations.\n\nT.R.Y. calls you a **Champion of Change**.'
+      },
+      {
+        type: 'resource', status: 'published', category: 'try', title: 'LIFT Youth Health Ambassadors', readTime: '2 min',
+        url: 'https://try4resilience.org/lift',
+        summary: 'Lead your peers, create something that matters, and help your community stay healthy and safe.',
+        body: 'LIFT is T.R.Y.\u2019s program that trains youth and adult **health ambassadors** to be trusted messengers in their communities.\n\n- Learn about health, communication, and prevention.\n- Each month, get a prevention tip and respond your way: writing, art, video, or song.\n- Share your work at a short online rally.\n- Help out in the community, with support from a mentor.\n\nThe creative activities in this app are good practice for LIFT responses.'
+      },
+      {
+        type: 'resource', status: 'published', category: 'adults', title: 'Resilient Together: For Families', readTime: '1 min',
+        url: 'https://try4resilience.org/resilient-together',
+        summary: 'A T.R.Y. space for families to connect with each other and share their experience.',
+        body: 'Resilient Together helps families connect with other families, and with youth and community members, to share what they\u2019ve been through and support one another.'
+      },
       {
         type: 'resource', status: 'published', category: 'crm', title: 'What is the Community Resiliency Model?', readTime: '3 min',
         url: 'https://www.traumaresourceinstitute.com',
