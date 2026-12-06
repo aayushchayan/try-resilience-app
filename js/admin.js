@@ -58,6 +58,13 @@
       close(); onOk(note);
     });
     (wrap.querySelector('textarea') || wrap.querySelector('[data-ok]')).focus();
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key !== 'Tab') return;
+      var f = $all('button, textarea', wrap);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
   }
 
   /* ---------- Sign in ---------- */
@@ -74,6 +81,7 @@
     $('#login').addEventListener('submit', function (e) {
       e.preventDefault();
       user = { name: $('#l-name').value.trim() || 'Admin', role: $('input[name=role]:checked').value };
+      dirty = false;
       TRY._settings.write('admin.session', user);
       shell();
       location.hash = '#/dashboard';
@@ -130,13 +138,13 @@
       '<div class="grid grid-2 section">' +
       '<div class="card"><div class="section-head"><h3 style="margin:0">Review queue</h3><a href="#/review">Open</a></div>' +
       (review.length ? '<ul class="log-list">' + review.slice(0, 5).map(function (i) {
-        return '<li><span class="skill-icon" style="width:34px;height:34px;border-radius:10px">' + icon(S[i.type].icon, 16) + '</span><div style="flex:1"><a href="#/edit/' + i.id + '"><b>' + esc(i.title) + '</b></a><div class="tiny muted">' + esc(S[i.type].label) + (i.submittedBy ? ' · submitted by ' + esc(i.submittedBy) : '') + '</div></div></li>';
+        return '<li><span class="skill-icon" style="width:34px;height:34px;border-radius:10px">' + icon(S[i.type].icon, 16) + '</span><div style="flex:1"><a href="#/edit/' + i.id + '"><b>' + esc(i.title) + '</b></a><div class="tiny muted">' + esc(S[i.type].label) + (i.submittedBy ? ', submitted by ' + esc(i.submittedBy) : '') + '</div></div></li>';
       }).join('') + '</ul>' : '<p class="small muted">Nothing waiting for review. ✨</p>') +
       (!isLead() && review.length ? '<p class="tiny muted" style="margin:8px 0 0">A program lead needs to approve these before they go live.</p>' : '') + '</div>' +
       '<div class="card"><h3>Monthly themes</h3><table class="data" style="font-size:.9rem"><tr><td><b>' + esc(TRY.fmtMonth(ym)) + '</b></td><td>' + themeState(ym) + '</td></tr><tr><td><b>' + esc(TRY.fmtMonth(nextYm)) + '</b></td><td>' + themeState(nextYm) + '</td></tr></table>' +
       '<p class="tiny muted" style="margin:10px 0 0">Young people see the published theme for the current month (or the most recent one).</p></div>' +
       '<div class="card"><div class="section-head"><h3 style="margin:0">Upcoming events</h3><a href="#/type/event">Manage</a></div>' +
-      (upcoming.length ? '<ul class="log-list">' + upcoming.slice(0, 4).map(function (e) { return '<li><div style="flex:1"><a href="#/edit/' + e.id + '"><b>' + esc(e.title) + '</b></a><div class="tiny muted">' + esc(TRY.fmtDateTime(e.start)) + ' · ' + esc(e.format || '') + '</div></div></li>'; }).join('') + '</ul>' : '<p class="small muted">No upcoming published events.</p>') + '</div>' +
+      (upcoming.length ? '<ul class="log-list">' + upcoming.slice(0, 4).map(function (e) { return '<li><div style="flex:1"><a href="#/edit/' + e.id + '"><b>' + esc(e.title) + '</b></a><div class="tiny muted">' + esc(TRY.fmtDateTime(e.start)) + (e.format ? ', ' + esc(e.format) : '') + '</div></div></li>'; }).join('') + '</ul>' : '<p class="small muted">No upcoming published events.</p>') + '</div>' +
       '<div class="card"><div class="section-head"><h3 style="margin:0">Recent activity</h3><a href="#/log">Full log</a></div>' + logList(log) + '</div>' +
       '</div>' +
       '<div class="privacy-note section">' + icon('lock', 18) + '<div><b>Youth privacy:</b> check-ins, reflections, and resource kits are stored only on each young person’s own device. This dashboard can’t see them, by design.</div></div>';
@@ -164,9 +172,9 @@
       '<div class="row" style="margin-bottom:14px"><div class="chips">' + ['all', 'draft', 'in_review', 'published', 'archived'].map(function (s) {
         return '<button class="chip" data-filter="' + s + '" aria-pressed="' + (listFilter === s) + '">' + (s === 'all' ? 'All' : STATUS_LABEL[s]) + ' <span class="muted">' + counts[s] + '</span></button>';
       }).join('') + '</div><span class="spacer"></span><label class="sr-only" for="q">Search</label><input id="q" class="input" placeholder="Search…" value="' + esc(listQuery) + '" style="max-width:240px"></div>' +
-      (shown.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>' + shown.map(function (i) {
-        return '<tr><td class="title-cell"><a href="#/edit/' + i.id + '" style="color:inherit;text-decoration:none"><b>' + esc(i.title) + '</b></a><span>' + esc(itemSubtitle(i)) + (i.sample ? ' · starter content' : '') + '</span></td>' +
-          '<td>' + statusBadge(i.status) + '</td><td class="small muted" style="white-space:nowrap">' + esc(TRY.timeAgo(i.updatedAt)) + '</td>' +
+      (shown.length ? '<div class="table-wrap"><table class="data stack"><thead><tr><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>' + shown.map(function (i) {
+        return '<tr><td class="title-cell"><a href="#/edit/' + i.id + '" style="color:inherit;text-decoration:none"><b>' + esc(i.title) + '</b></a><span>' + esc(itemSubtitle(i)) + (i.sample ? ' (starter content)' : '') + '</span></td>' +
+          '<td>' + statusBadge(i.status) + '</td><td class="small muted when" style="white-space:nowrap">' + esc(TRY.timeAgo(i.updatedAt)) + '</td>' +
           '<td style="text-align:right;white-space:nowrap"><a class="btn small ghost" href="#/edit/' + i.id + '">' + (canEdit(i) ? icon('edit', 14) + ' Edit' : icon('eye', 14) + ' View') + '</a></td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty">Nothing here yet.</div>');
   }
@@ -184,20 +192,22 @@
     return '<div class="admin-top"><div><div class="eyebrow">Publishing</div><h1>Review queue</h1></div></div>' +
       '<p class="muted" style="max-width:64ch">Every piece of content is reviewed by a program lead before young people can see it. Check it for accuracy, tone, safety, and alignment with CRM.</p>' +
       (items.length ? '<div class="stack">' + items.map(function (i) {
-        return '<div class="card"><div class="row"><span class="skill-icon">' + icon(S[i.type].icon, 20) + '</span><div style="flex:1;min-width:200px"><div class="eyebrow" style="margin:0">' + esc(S[i.type].label) + ' · ' + esc(itemSubtitle(i)) + '</div><h3 style="margin:2px 0">' + esc(i.title) + '</h3>' +
-          '<div class="tiny muted">Submitted by ' + esc(i.submittedBy || i.createdBy || 'unknown') + ' · ' + esc(TRY.timeAgo(i.updatedAt)) + '</div></div>' +
+        return '<div class="card"><div class="row"><span class="skill-icon">' + icon(S[i.type].icon, 20) + '</span><div style="flex:1;min-width:200px"><div class="eyebrow" style="margin:0">' + esc(S[i.type].label) + ': ' + esc(itemSubtitle(i)) + '</div><h3 style="margin:2px 0">' + esc(i.title) + '</h3>' +
+          '<div class="tiny muted">Submitted by ' + esc(i.submittedBy || i.createdBy || 'unknown') + ', ' + esc(TRY.timeAgo(i.updatedAt)) + '</div></div>' +
           '<a class="btn small secondary" href="#/edit/' + i.id + '">Open & review</a></div></div>';
       }).join('') + '</div>' : '<div class="empty">The review queue is empty.</div>');
   }
 
   /* ---------- Editor ---------- */
   var editorMode = 'edit';
+  var dirty = false;          // unsaved edits in the open form
+  window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
   function fieldHTML(f, item, readonly) {
     var v = item[f.k];
     var id = 'f-' + f.k, dis = readonly ? ' disabled' : '', req = f.req ? ' required' : '';
     var label = '<label for="' + id + '">' + esc(f.label) + (f.req ? '' : ' <span class="muted">(optional)</span>') + '</label>';
     if (f.type === 'textarea') return '<div class="field">' + label + '<textarea id="' + id + '" name="' + f.k + '" rows="' + (f.rows || 5) + '"' + dis + req + '>' + esc(v || '') + '</textarea>' +
-      '<span class="hint">Formatting: blank line = new paragraph · "- " = bullet · **bold** · *italic* · ### heading · [link text](https://…)</span></div>';
+      '<span class="hint">Formatting: leave a blank line for a new paragraph. Start a line with "- " for a bullet. Use **bold**, *italic*, ### heading, [link text](https://…)</span></div>';
     if (f.type === 'select') return '<div class="field">' + label + '<select id="' + id + '" name="' + f.k + '"' + dis + req + '>' + f.options.map(function (o) { return '<option value="' + esc(o.v) + '"' + (o.v === (v || '') ? ' selected' : '') + '>' + esc(o.l) + '</option>'; }).join('') + '</select></div>';
     if (f.type === 'checkbox') return '<div class="field"><label class="check"><input type="checkbox" id="' + id + '" name="' + f.k + '"' + (v ? ' checked' : '') + dis + '> ' + esc(f.label) + '</label></div>';
     return '<div class="field">' + label + '<input type="' + f.type + '" id="' + id + '" name="' + f.k + '" value="' + esc(v || '') + '"' + (f.max ? ' maxlength="' + f.max + '"' : '') + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + dis + req + '></div>';
@@ -241,7 +251,7 @@
       (item.reviewNote && st === 'draft' ? '<div class="review-note"><b>Changes requested:</b><br>' + esc(item.reviewNote) + '</div>' : '') +
       (selfReview ? '<div class="review-note">You submitted this yourself. If possible, have a second program lead approve it.</div>' : '') +
       '<div class="stack">' + actions + '</div>' +
-      (item.id ? '<p class="tiny muted" style="margin:14px 0 0">Created by ' + esc(item.createdBy || '—') + ' · ' + esc(TRY.fmtDate(item.createdAt)) +
+      (item.id ? '<p class="tiny muted" style="margin:14px 0 0">Created by ' + esc(item.createdBy || '—') + ', ' + esc(TRY.fmtDate(item.createdAt)) +
         (item.reviewedBy && st === 'published' ? '<br>Approved by ' + esc(item.reviewedBy) : '') + '<br>Last updated ' + esc(TRY.timeAgo(item.updatedAt)) + '</p>' : '') +
       '</div>' +
       '<div class="card flat" style="margin-top:12px"><b class="small">Review checklist</b><ul class="small muted" style="padding-left:1.1em;margin:6px 0 0"><li>Accurate to CRM and reviewed by a CRM-trained leader</li><li>Warm, youth-friendly, non-judgmental tone</li><li>No names or personal details of young people</li><li>Links go to trusted sites (https)</li><li>Not tied to any one school</li></ul></div>' +
@@ -292,8 +302,17 @@
     function persist() {
       var it = collect();
       if (!validate(it)) return null;
+      dirty = false;
       return TRY.content.save(it, user);
     }
+    form.addEventListener('input', function () {
+      if (dirty) return;
+      dirty = true;
+      var n = document.createElement('div');
+      n.className = 'dirty-note'; n.setAttribute('role', 'status');
+      n.textContent = 'You have unsaved changes.';
+      var side = $('.editor-side .card'); if (side) side.insertBefore(n, side.firstChild);
+    });
     $all('[data-do]').forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.dataset.do, saved;
@@ -370,6 +389,18 @@
   function route() {
     if (!user) return;
     var path = (location.hash || '#/dashboard').slice(1);
+    if (dirty && path !== lastPath) {
+      if (!window.__leaveOk) {
+        var target = location.hash;
+        history.replaceState(null, '', '#' + lastPath);
+        confirmBox('Leave without saving?', 'Your changes to this item haven\u2019t been saved.', 'Leave anyway', function () {
+          dirty = false; window.__leaveOk = true; location.hash = target;
+        });
+        return;
+      }
+    }
+    window.__leaveOk = false;
+    dirty = false;
     if (path !== lastPath && !/^\/(edit|new)\//.test(path)) editorMode = 'edit';
     if (path !== lastPath && /^\/type\//.test(path) && !/^\/type\//.test(lastPath)) { listFilter = 'all'; listQuery = ''; }
     lastPath = path;
@@ -389,7 +420,7 @@
     else if (after) after.apply(null, args);
     $all('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === nav); });
     updateCount();
-    document.title = 'Admin · Resilient Youth';
+    document.title = 'Admin | Resilient Youth';
   }
 
   function init() {

@@ -65,7 +65,7 @@ window.TRY = window.TRY || {};
     var d = new Date(iso);
     if (isNaN(d)) return '';
     return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) +
-      ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
   };
   TRY.fmtMonth = function (ym) {
     if (!ym) return '';

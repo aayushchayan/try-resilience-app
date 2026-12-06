@@ -45,8 +45,8 @@ window.TRY = window.TRY || {};
   R.activityCard = function (a) {
     return '<a class="card link" href="#/community/activity/' + esc(a.id) + '">' +
       '<div class="skill-tile"><div class="skill-icon">' + icon(a.category, 24) + '</div><div>' +
-      '<div class="eyebrow" style="margin:0">' + esc(TRY.categoryName('activity', a.category)) + (a.duration ? ' · ' + esc(a.duration) : '') + '</div>' +
-      '<h3>' + esc(a.title) + '</h3><p>' + esc(a.summary) + '</p></div></div></a>';
+      '<div class="eyebrow" style="margin:0">' + esc(TRY.categoryName('activity', a.category)) + '</div>' +
+      '<h3>' + esc(a.title) + '</h3><p>' + esc(a.summary) + '</p>' + (a.duration ? '<div class="meta" style="margin:8px 0 0"><span>' + icon('clock', 15) + esc(a.duration) + '</span></div>' : '') + '</div></div></a>';
   };
 
   R.activityDetail = function (a) {
@@ -92,13 +92,13 @@ window.TRY = window.TRY || {};
 
   R.resourceCard = function (r) {
     return '<a class="card link" href="#/community/resource/' + esc(r.id) + '">' +
-      '<div class="eyebrow">' + esc(TRY.categoryName('resource', r.category)) + (r.readTime ? ' · ' + esc(r.readTime) : '') + '</div>' +
-      '<h3>' + esc(r.title) + '</h3><p class="small muted">' + esc(r.summary) + '</p></a>';
+      '<div class="eyebrow">' + esc(TRY.categoryName('resource', r.category)) + '</div>' +
+      '<h3>' + esc(r.title) + '</h3><p class="small muted">' + esc(r.summary) + '</p>' + (r.readTime ? '<div class="meta" style="margin:8px 0 0"><span>' + icon('clock', 15) + esc(r.readTime) + ' read</span></div>' : '') + '</a>';
   };
 
   R.resourceDetail = function (r) {
     var link = r.url && /^https:\/\//.test(r.url);
-    return '<div class="eyebrow">' + esc(TRY.categoryName('resource', r.category)) + (r.readTime ? ' · ' + esc(r.readTime) + ' read' : '') + '</div>' +
+    return '<div class="eyebrow">' + esc(TRY.categoryName('resource', r.category)) + (r.readTime ? ', ' + esc(r.readTime) + ' read' : '') + '</div>' +
       '<h1>' + esc(r.title) + '</h1><p class="muted">' + esc(r.summary) + '</p>' +
       (r.body ? '<div class="card flat prose">' + TRY.md(r.body) + '</div>' : '') +
       (link ? '<p style="margin-top:14px"><a class="btn secondary" href="' + esc(r.url) + '" target="_blank" rel="noopener">Learn more (opens a new site) ' + icon('arrow', 16) + '</a></p>' : '');
